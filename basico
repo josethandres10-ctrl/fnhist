@@ -1,0 +1,45 @@
+print()            | Muestra texto en pantalla
+input()            | Pide datos al usuario
+
+=                  | Guarda un valor en una variable
+
++  -  *  /         | Operaciones matemáticas
+
+if                 | Ejecuta si se cumple condición
+else               | Ejecuta si no se cumple
+elif               | Otra condición adicional
+
+for                | Repite varias veces
+while              | Repite mientras se cumpla algo
+
+range()            | Genera números (para loops)
+
+list()             | Crea una lista
+append()           | Agrega elemento a lista
+remove()           | Elimina elemento de lista
+
+len()              | Cuenta elementos
+
+def                | Crea función
+return             | Devuelve un valor
+
+open()             | Abre archivo
+write()            | Escribe en archivo
+read()             | Lee archivo
+close()            | Cierra archivo
+
+try                | Intenta ejecutar código
+except             | Captura errores
+
+int()              | Convierte a número entero
+float()            | Convierte a decimal
+str()              | Convierte a texto
+
+and                | Y lógico
+or                 | O lógico
+not                | Negación
+
+==                 | Igual a
+!=                 | Diferente de
+>  <              | Mayor / menor
+>= <=             | Mayor o igual / menor o igual
