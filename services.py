@@ -1,163 +1,163 @@
-from data import leer_datos, guardar_datos, agregar_dato
+﻿from data import read_data, save_data, add_row
 
 # ---------------------------
-# VALIDACIONES (sin while True)
+# VALIDATIONS (without while True)
 # ---------------------------
-def pedir_precio():
+def ask_price():
     try:
-        precio = float(input("Precio: "))
-        if precio < 0:
-            print("❌ El precio no puede ser negativo")
-            return pedir_precio()
-        return precio
+        price = float(input("Price: "))
+        if price < 0:
+            print("❌ Price cannot be negative")
+            return ask_price()
+        return price
     except:
-        print("❌ Ingresa un número válido")
-        return pedir_precio()
+        print("❌ Enter a valid number")
+        return ask_price()
 
 
-def pedir_cantidad():
+def ask_quantity():
     try:
-        cantidad = int(input("Cantidad: "))
-        if cantidad < 0:
-            print("❌ La cantidad no puede ser negativa")
-            return pedir_cantidad()
-        return cantidad
+        quantity = int(input("Quantity: "))
+        if quantity < 0:
+            print("❌ Quantity cannot be negative")
+            return ask_quantity()
+        return quantity
     except:
-        print("❌ Ingresa un número válido")
-        return pedir_cantidad()
+        print("❌ Enter a valid number")
+        return ask_quantity()
 
 
-def desea_continuar():
-    opcion = input("¿Deseas hacer otra operación? (si/no): ").lower()
-    if opcion == "si":
+def continue_prompt():
+    choice = input("Do you want to perform another operation? (yes/no): ").lower()
+    if choice == "yes":
         menu()
-    elif opcion == "no":
-        print("👋 Saliendo...")
+    elif choice == "no":
+        print("👋 Exiting...")
     else:
-        print("❌ Opción inválida")
-        desea_continuar()
+        print("❌ Invalid option")
+        continue_prompt()
 
 
 # ---------------------------
-# MENÚ
+# MENU
 # ---------------------------
 def menu():
-    print("\n--- TIENDA ---")
-    print("1. Agregar producto")
-    print("2. Ver productos")
-    print("3. Actualizar producto")
-    print("4. Eliminar producto")
-    print("5. Salir")
+    print("\n--- STORE ---")
+    print("1. Add product")
+    print("2. View products")
+    print("3. Update product")
+    print("4. Delete product")
+    print("5. Exit")
 
-    opcion = input("Seleccione una opción: ")
+    option = input("Select an option: ")
 
-    if opcion == "1":
-        agregar_producto()
+    if option == "1":
+        add_product()
 
-    elif opcion == "2":
-        ver_productos()
+    elif option == "2":
+        view_products()
 
-    elif opcion == "3":
-        actualizar_producto()
+    elif option == "3":
+        update_product()
 
-    elif opcion == "4":
-        eliminar_producto()
+    elif option == "4":
+        delete_product()
 
-    elif opcion == "5":
-        print("👋 Saliendo...")
+    elif option == "5":
+        print("👋 Exiting...")
         return
 
     else:
-        print("❌ Opción inválida")
+        print("❌ Invalid option")
 
-    desea_continuar()
+    continue_prompt()
 
 
 # ---------------------------
 # CREATE
 # ---------------------------
-def agregar_producto():
-    nombre = input("Nombre: ")
+def add_product():
+    name = input("Name: ")
 
-    precio = pedir_precio()
-    cantidad = pedir_cantidad()
+    price = ask_price()
+    quantity = ask_quantity()
 
-    total = precio * cantidad
+    total_value = price * quantity
 
-    agregar_dato([nombre, precio, cantidad])
+    add_row([name, price, quantity])
 
-    print(f"✅ Producto agregado")
-    print(f"Producto: {nombre} | Precio: {precio} | Cantidad: {cantidad} | Total: {total}")
+    print("✅ Product added")
+    print(f"Product: {name} | Price: {price} | Quantity: {quantity} | Total: {total_value}")
 
 
 # ---------------------------
 # READ
 # ---------------------------
-def ver_productos():
-    filas = leer_datos()
+def view_products():
+    rows = read_data()
 
-    if len(filas) <= 1:
-        print("📦 No hay productos en la tienda")
+    if len(rows) <= 1:
+        print("📦 There are no products in the store")
         return
 
-    print("\n📋 INVENTARIO:")
+    print("\n📋 INVENTORY:")
 
-    for fila in filas[1:]:
-        nombre, precio, cantidad = fila
-        total = float(precio) * int(cantidad)
+    for row in rows[1:]:
+        name, price, quantity = row
+        total_value = float(price) * int(quantity)
 
-        print(f"Producto: {nombre} | Precio: {precio} | Cantidad: {cantidad} | Total: {total}")
+        print(f"Product: {name} | Price: {price} | Quantity: {quantity} | Total: {total_value}")
 
 
 # ---------------------------
 # UPDATE
 # ---------------------------
-def actualizar_producto():
-    filas = leer_datos()
-    nombre_buscar = input("Producto a actualizar: ")
+def update_product():
+    rows = read_data()
+    search_name = input("Product to update: ")
 
-    encontrado = False
+    found = False
 
-    for i in range(1, len(filas)):
-        if filas[i][0] == nombre_buscar:
+    for i in range(1, len(rows)):
+        if rows[i][0] == search_name:
 
-            print("Ingrese los nuevos datos:")
-            nuevo_precio = pedir_precio()
-            nueva_cantidad = pedir_cantidad()
+            print("Enter new data:")
+            new_price = ask_price()
+            new_quantity = ask_quantity()
 
-            total = nuevo_precio * nueva_cantidad
+            total_value = new_price * new_quantity
 
-            filas[i] = [nombre_buscar, nuevo_precio, nueva_cantidad]
-            encontrado = True
+            rows[i] = [search_name, new_price, new_quantity]
+            found = True
 
-            print(f"Producto actualizado: {nombre_buscar} | Total: {total}")
+            print(f"Product updated: {search_name} | Total: {total_value}")
 
-    if encontrado:
-        guardar_datos(filas)
-        print("✅ Producto actualizado")
+    if found:
+        save_data(rows)
+        print("✅ Product updated")
     else:
-        print("❌ Producto no encontrado")
+        print("❌ Product not found")
 
 
 # ---------------------------
 # DELETE
 # ---------------------------
-def eliminar_producto():
-    filas = leer_datos()
-    nombre_buscar = input("Producto a eliminar: ")
+def delete_product():
+    rows = read_data()
+    search_name = input("Product to delete: ")
 
-    nuevas_filas = [filas[0]]
-    eliminado = False
+    new_rows = [rows[0]]
+    deleted = False
 
-    for fila in filas[1:]:
-        if fila[0] != nombre_buscar:
-            nuevas_filas.append(fila)
+    for row in rows[1:]:
+        if row[0] != search_name:
+            new_rows.append(row)
         else:
-            eliminado = True
+            deleted = True
 
-    guardar_datos(nuevas_filas)
+    save_data(new_rows)
 
-    if eliminado:
-        print("✅ Producto eliminado")
+    if deleted:
+        print("✅ Product deleted")
     else:
-        print("❌ Producto no encontrado")
+        print("❌ Product not found")

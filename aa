@@ -1,0 +1,119 @@
+import csv
+
+file = "students.csv"
+
+def create_file():
+    try:
+        f = open(file, "r")
+        f.close()
+    except:
+        f = open(file, "w", newline="")
+        writer = csv.writer(f)
+        writer.writerow(["id", "name", "age"])
+        f.close()
+
+def is_number(text):
+    return text.isdigit() and int(text) >= 0
+
+def ask_id():
+    while True:
+        id = input("ID: ")
+        if is_number(id):
+            return id
+        else:
+            print("❌ Only positive numbers")
+
+def ask_age():
+    while True:
+        age = input("Age: ")
+        if is_number(age):
+            return age
+        else:
+            print("❌ Only positive numbers")
+
+def ask_name():
+    while True:
+        name = input("Name: ")
+        if name.strip() != "":
+            return name
+        else:
+            print("❌ Name required")
+
+def add():
+    print("\n--- ADD ---")
+
+    id = ask_id()
+    name = ask_name()
+    age = ask_age()
+
+    f = open(file, "a", newline="")
+    writer = csv.writer(f)
+    writer.writerow([id, name, age])
+    f.close()
+
+    print("✅ Saved")
+
+def view():
+    print("\n--- LIST ---")
+
+    f = open(file, "r")
+    reader = csv.reader(f)
+    next(reader)
+
+    empty = True
+
+    for row in reader:
+        print("ID:", row[0], "| Name:", row[1], "| Age:", row[2])
+        empty = False
+
+    f.close()
+
+    if empty:
+        print("No students")
+
+def search():
+    print("\n--- SEARCH ---")
+
+    text = input("Enter ID or Name: ")
+
+    f = open(file, "r")
+    reader = csv.reader(f)
+    next(reader)
+
+    found = False
+
+    for row in reader:
+        if text == row[0] or text.lower() in row[1].lower():
+            print("ID:", row[0], "| Name:", row[1], "| Age:", row[2])
+            found = True
+
+    f.close()
+
+    if not found:
+        print("❌ Not found")
+
+def menu():
+    create_file()
+
+    while True:
+        print("\n--- STUDENTS ---")
+        print("1. Add")
+        print("2. View")
+        print("3. Search")
+        print("4. Exit")
+
+        op = input("Choose: ")
+
+        if op == "1":
+            add()
+        elif op == "2":
+            view()
+        elif op == "3":
+            search()
+        elif op == "4":
+            print("Bye 👋")
+            break
+        else:
+            print("❌ Invalid option")
+
+menu()

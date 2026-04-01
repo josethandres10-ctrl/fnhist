@@ -1,43 +1,45 @@
-from services import (
-    agregar_producto,
-    ver_productos,
-    actualizar_producto,
-    eliminar_producto
+﻿from services import (
+    add_product,
+    view_products,
+    update_product,
+    delete_product,
+    menu
 )
 
-def menu():
-    print("\n--- TIENDA ---")
-    print("1. Agregar producto")
-    print("2. Ver productos")
-    print("3. Actualizar producto")
-    print("4. Eliminar producto")
-    print("5. Salir")
 
-    opcion = input("Seleccione una opción: ")
+def main_menu():
+    print("\n--- STORE ---")
+    print("1. Add product")
+    print("2. View products")
+    print("3. Update product")
+    print("4. Delete product")
+    print("5. Exit")
 
-    if opcion == "1":
-        agregar_producto()
-        menu()
+    option = input("Select an option: ")
 
-    elif opcion == "2":
-        ver_productos()
-        menu()
+    if option == "1":
+        add_product()
+        main_menu()
 
-    elif opcion == "3":
-        actualizar_producto()
-        menu()
+    elif option == "2":
+        view_products()
+        main_menu()
 
-    elif opcion == "4":
-        eliminar_producto()
-        menu()
+    elif option == "3":
+        update_product()
+        main_menu()
 
-    elif opcion == "5":
-        print("👋 Saliendo...")
+    elif option == "4":
+        delete_product()
+        main_menu()
+
+    elif option == "5":
+        print("👋 Exiting...")
 
     else:
-        print("❌ Opción inválida")
-        menu()
+        print("❌ Invalid option")
+        main_menu()
 
 
 if __name__ == "__main__":
-    menu()
+    main_menu()

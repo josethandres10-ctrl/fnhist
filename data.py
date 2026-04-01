@@ -1,28 +1,30 @@
-import csv
+﻿import csv
 import os
 
-archivo = "inventario.csv"
+file_path = "inventory.csv"
 
-def crear_archivo():
-    if not os.path.exists(archivo):
-        with open(archivo, mode="w", newline="") as f:
+
+def create_file():
+    if not os.path.exists(file_path):
+        with open(file_path, mode="w", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow(["nombre", "precio", "cantidad"])
+            writer.writerow(["name", "price", "quantity"])
 
 
-def leer_datos():
-    crear_archivo()
-    with open(archivo, mode="r") as f:
+def read_data():
+    create_file()
+    with open(file_path, mode="r") as f:
         reader = csv.reader(f)
-        return list(reader) 
-    
-def guardar_datos(filas):
-    with open(archivo, mode="w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerows(filas)
+        return list(reader)
 
 
-def agregar_dato(fila):
-    with open(archivo, mode="a", newline="") as f:
+def save_data(rows):
+    with open(file_path, mode="w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(fila)
+        writer.writerows(rows)
+
+
+def add_row(row):
+    with open(file_path, mode="a", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(row)
